@@ -176,6 +176,7 @@
   .pager a:hover{text-decoration:underline}
   .pager .mid{color:var(--muted-2)}
 
+
 /* vs-donate: Cash App donation block */
 .vsd{--vsd-cash:#00D632; border:1px solid rgba(0,214,50,.45); border-radius:6px; background:rgba(0,214,50,.06); padding:clamp(20px,4vw,36px); margin:36px 0; color:inherit}
 .vsd-inner{display:flex; flex-wrap:wrap; gap:clamp(20px,4vw,44px); align-items:center}
@@ -194,14 +195,26 @@
 .vsd.vsd-compact .vsd-tag{font-size:clamp(30px,4.5vw,42px)}
 .vsd.vsd-compact .vsd-h{font-size:17px}
 .vsd.vsd-compact .vsd-qr img{width:140px; height:140px}
-@media (max-width:520px){.vsd-qr{margin:0 auto}}
+.vsd-btn{display:inline-flex; align-items:center; justify-content:center; min-height:60px; padding:14px 34px; margin:4px 0 16px; border-radius:999px; background:var(--vsd-cash); color:#04140A; font-family:'Public Sans',system-ui,sans-serif; font-weight:800; font-size:20px; line-height:1.2; text-decoration:none; text-align:center; transition:background .15s,transform .15s}
+.vsd-btn:hover{background:#3BEA63; transform:translateY(-1px)}
+.vsd a.vsd-btn:focus-visible{outline:3px solid #fff; outline-offset:4px; border-radius:999px}
+.vsd-compact .vsd-btn{min-height:48px; font-size:17px; padding:10px 26px}
+.navdonate{flex:none; display:inline-flex; align-items:center; min-height:44px; padding:0 20px; border-radius:999px; background:#00D632; color:#04140A; font-family:'Public Sans',system-ui,sans-serif; font-weight:800; font-size:15px; text-decoration:none}
+.navdonate:hover{background:#3BEA63}
+.navdonate[aria-current="page"]{box-shadow:0 0 0 2px var(--ink),0 0 0 4px #00D632}
+.navdonate:focus-visible{outline:3px solid #fff; outline-offset:3px}
+@media (max-width:900px){.navdonate{order:2; margin-left:auto}.navlinks{order:3}}
+@media (max-width:520px){.vsd-qr{margin:0 auto}.vsd-btn{width:100%; padding-left:12px; padding-right:12px}}
+@media (max-width:380px){.nav{gap:10px}.brand b{font-size:11px; letter-spacing:.12em}.navdonate{padding:0 16px}}
+@media (prefers-reduced-motion:reduce){.vsd-btn{transition:none}.vsd-btn:hover{transform:none}}
+/* /vs-donate */
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="wrap">
-    <nav class="nav" aria-label="Investor brief">
+    <nav class="nav" aria-label="Company brief">
       <a class="brand" aria-label="Visionary Software, brief overview" href="index.html">
         <svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="hl" x1="10" y1="60" x2="110" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4FE3F2"/><stop offset=".5" stop-color="#6AA8FF"/><stop offset="1" stop-color="#B067F9"/></linearGradient><radialGradient id="hi" cx=".42" cy=".4" r=".75"><stop offset="0" stop-color="#7BECFB"/><stop offset=".45" stop-color="#6AA8FF"/><stop offset="1" stop-color="#B067F9"/></radialGradient><radialGradient id="hg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE39A"/><stop offset="1" stop-color="#D9B675"/></radialGradient></defs><path d="M8 60 C 30 28, 90 28, 112 60 C 90 92, 30 92, 8 60 Z" stroke="url(#hl)" stroke-width="5" stroke-linejoin="round" fill="none"/><circle cx="60" cy="60" r="23" fill="url(#hi)"/><circle cx="60" cy="60" r="9.5" fill="#0B0F1E"/><path d="M52 49 L54 55.5 L60.5 57.5 L54 59.5 L52 66 L50 59.5 L43.5 57.5 L50 55.5 Z" fill="url(#hg)"/></svg>
         <b>Visionary Software</b>
@@ -212,9 +225,9 @@
         <li><a href="products.html" aria-current="page">Products</a></li>
         <li><a href="beyond.html">Beyond</a></li>
         <li><a href="market.html">Market</a></li>
-        <li><a href="ask.html">The raise</a></li>
         <li><a href="founder.html">Founder</a></li>
       </ul>
+      <a class="navdonate" href="donate.html">Donate</a>
     </nav>
   </div>
 </header>
@@ -334,7 +347,7 @@
     <div class="pquote">
       <p>AccessBridge, FLSpeaks and OBSSpeaks open professional software that sighted users already had. Visionary Mixer is the company's first product built for both from the very first line: a blind engineer can run a full show alone, and a sighted engineer gets a faster way to drive the same board. One product, one market that includes everyone at the console.</p>
     </div>
-    <p class="lead" style="margin-top:28px; max-width:72ch">This product brief is one part of the full investor case: the company, the other products, and the raise.</p>
+    <p class="lead" style="margin-top:28px; max-width:72ch">This product brief is one part of the full story: the company and the other products built the same way.</p>
   </div>
 </section>
 
@@ -345,11 +358,11 @@
       <div>
         <span class="eyebrow">Part of the same company</span>
         <h2 style="margin-top:14px">One company. <em>Four products, and counting.</em></h2>
-        <p class="lead">Visionary Mixer isn't a standalone pitch — it's more evidence for the one Visionary Software is making. The full investor brief has the company, the other products, and the raise.</p>
+        <p class="lead">Visionary Mixer doesn't stand alone — it's part of everything Visionary Software is building. The full company brief has the story, the other products, and how to help.</p>
       </div>
       <div class="contact-card">
         <span class="eyebrow">Get in touch</span>
-        <a class="btn btn-primary" href="index.html">Read the full investor brief →</a>
+        <a class="btn btn-primary" href="index.html">Read the full company brief →</a>
         <a class="btn btn-ghost" href="mailto:breezywonderofficial@gmail.com?subject=Visionary%20Software%20%E2%80%94%20Visionary%20Mixer">Start a conversation</a>
         <div class="row"><span>Founder</span><span>Leroy Abraham Junior</span></div>
         <div class="row"><span>Email</span><a href="mailto:breezywonderofficial@gmail.com">breezywonderofficial@gmail.com</a></div>
@@ -367,10 +380,10 @@
   <div class="vsd-inner">
     <div class="vsd-text">
       <p class="vsd-eyebrow">Support the mission</p>
-      <h2 class="vsd-h" id="donate-heading">Donate to the Visionary Software cause via Cash App.</h2>
+      <h2 class="vsd-h" id="donate-heading">Help open the next door.</h2>
+      <a class="vsd-btn" href="https://cash.app/$jbreeze803">Donate with Cash App</a>
       <p class="vsd-tag">$jbreeze803</p>
-      <p class="vsd-link"><a href="https://cash.app/$jbreeze803" target="_blank" rel="noopener">cash.app/$jbreeze803</a></p>
-      <p class="vsd-blind">Point your camera at the code, or ask your phone&#39;s assistant to open Cash App and send to $jbreeze803.</p>
+      <p class="vsd-blind">Press the button, point your camera at the code, or open Cash App and send to $jbreeze803. Any amount helps.</p>
     </div>
     <figure class="vsd-qr"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASgAAAEoCAIAAABkZftOAAAE6ElEQVR42u3dIY5UQRDH4T8Eh+AACA6A4v53YA14VnAABB6BXvGSV1NVPd9nMGR2dnZ+6ZdUuvvd9x+/AjzWex8BPN6H//98+/rFZwEP8PLz1YoHHjVBeIDwQHiA8EB4gPBAeIDwQHggPEB4IDxAeCA8QHggPEB4IDwQHiA8EB4gPBAeIDwQHiA8EB7kWW8LqvPx0+cVH8TfP78vvf+3/v/Vz+Hqz73r96r+e1X/Xl3fByseeNQEhAfCA4QHwgPhATlkjpemOUmK51RdrzNtLuf7YMUDj5qA8EB4IDxAeCA8IEfN8bJk7tS1r6xrbvbW71U9b9w+h7TigUdNQHggPBAeIDwQHpDD53hZPlesnvtVv59p8y4rHiA8EB4gPBAeIDwQHsQcj8y/v656Xte1786KBwgPhAcID4QHCA+EB2T0HG/LXKjr3Mi75m/V871n+z5Y8UB4gPBAeCA8QHggPCCHzPG65kJ3vc/q/W+n/v/t3wcrHggPEB4IDxAeCA+EB+SQOZ5zF/OQczi37MfzfbDigfBAeIDwQHiA8EB4QEbM8bruZ5s2N6u+1+6u16/eF1e9f2/LvX9WPPCoCcIDhAfCA4QHwgNyyP14V+dOd82Fps1/tswnq1+nep5pxQOPmoDwQHiA8EB4gPAgT3quZvV8rHpfX9f9b9N+7rR53bS5qxUPPGqC8ADhgfAA4YHwgBxyrmb1vq+ufVnT7oXbcv7k1e9P9fmcVjzwqAkID4QHCA+EB8IDcvi5ml37xLrmNtP2m3WdJzlt3mg/HnjUBIQHwgOEB8IDhAcxx8uE+U+a9vtNm3dNu4ew+r67aX9HKx541AThAcID4QHCA+EBWXY/3pZ9cV336VXvr+vav7dlXmrFA+EBwgPhAcID4YHwgBx+P16K51dXz1Gs/rnT3mf1eae5af5WfY6oczXBoyYgPBAeIDwQHiA8iHM1M2Gf1bS5Vte9edvPq5w2l7PigfAA4YHwQHiA8EB4QA4/V3PL/qtp50BW78erPm+z+h4/Kx4gPBAeCA8QHggPEB7EHC+Tz4GsPg9z2r6+DJvTdn1/pu3Ts+KB8EB4gPBAeIDwQHhAhu7Hy7D707L8nMy7Xv+uz2fa61jxAOGB8EB4gPBAeIDwIOZ4mXy/Wde5nVt+3wzb77flnEwrHggPEB4ID4QHCA+EB+SQOd6W/Vpd52FO27+35R7CLfs2rXjgUROEBwgPhAcID4QHZOj9eNN0zZ22nCPadd9d9X19Xed2WvFAeCA8QHggPEB4IDwgh+/HS9M86q7527Q5Z/X76fq7T5vvWfHAoyYIDxAeCA8QHggPyNA5XobN2arnP9POpaw+V7NrHjht350VD4QHwgOEB8IDhAfCA3LIHC+HzhWvzpeq528pno/d9f+nfZ5WPPCoCQgPhAcID4QHwgNijpeN9+ndNY9K8f66u+7Zm3YO55b5nhUPPGqC8ADhgfAA4YHwgCyb4007/7D6fM4Mm+9l+T5J+/EA4YHwQHiA8EB4gPAg5niZcF5llp+rmUPvf6t+P9vnk1Y8EB4IDxAeCA8QHggPSPMcb/u8xf7AXa+z5e9oxQPhgfAA4YHwAOGB8ADhgfAA4YHwQHiA8EB4gPBAeIDwQHiA8EB4IDxAeCA8QHggPEB4IDxAeCA8yFPeFvTy89VnAVY8ONk/VvNNFh+WaEQAAAAASUVORK5CYII=" width="200" height="200" alt="QR code to donate via Cash App, cashtag $jbreeze803"></figure>
   </div>
