@@ -5,7 +5,7 @@
 <!--vs-shell-->
 <title>Capability Demos</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Three original, working interactive demos built to show what Visionary Software can build beyond accessibility — dispatch and booking, institutional finance, and enterprise e-commerce. Not client work; built for this pitch.">
+<meta name="description" content="Five original, working interactive demos built to show what Visionary Software can build beyond accessibility — dispatch and booking, institutional finance, enterprise e-commerce, an on-demand services marketplace, and live entertainment. Not client work; built for this pitch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Sora:wght@500;600;700&family=Spectral:ital,wght@0,500;0,600;1,500&display=swap">
@@ -99,11 +99,12 @@
   .opt-chip.on{color:var(--dtext); border-color:var(--daccent)}
 
   .quote-box{margin-top:22px; border:1px solid var(--dline); border-radius:6px; background:var(--dpanel); padding:20px 22px}
-  .quote-row{display:flex; justify-content:space-between; padding:7px 0; font-size:14px; color:var(--dmuted)}
-  .quote-row b{color:var(--dtext); font-weight:600}
+  .quote-row{display:flex; justify-content:space-between; gap:16px; padding:7px 0; font-size:14px; color:var(--dmuted)}
+  .quote-row b{color:var(--dtext); font-weight:600; text-align:right}
   .quote-tot{display:flex; justify-content:space-between; padding-top:13px; margin-top:6px; border-top:1px solid var(--dline); font-family:var(--mono); font-size:20px; font-weight:600; color:var(--daccent2)}
   .demo-actions{display:flex; gap:12px; margin-top:20px; flex-wrap:wrap}
   .dbtn{font-family:var(--dfont); font-weight:700; font-size:14px; padding:13px 26px; border-radius:5px; border:1px solid var(--daccent); background:var(--daccent); color:#08171a; cursor:pointer}
+  .dbtn:disabled,.svc-btn:disabled{opacity:.5; cursor:not-allowed}
   .dbtn.ghost{background:none; color:var(--dtext); border-color:var(--dline)}
   .confirm-card{margin-top:20px; border:1px solid var(--daccent); border-radius:6px; padding:20px 22px; background:linear-gradient(180deg,rgba(90,200,216,.08),transparent)}
   .confirm-card .cn{font-family:var(--ddisp); font-weight:700; font-size:18px; color:var(--daccent2)}
@@ -246,13 +247,15 @@
   <div class="wrap">
     <span class="eyebrow">Visionary Software · Beyond Accessibility</span>
     <h1>Range, <em>demonstrated.</em></h1>
-    <p class="lead">The studio also runs a confidential client software practice — real platforms, under NDA, that stay off this page. What follows instead are three <b>original demos, built specifically for this pitch</b>, showing the same categories of work at the same level of polish: a booking-and-dispatch platform, an institutional-finance marketing site with a working calculator, and an enterprise service catalog with a live configurator and cart. Play with all three.</p>
+    <p class="lead">The studio also runs a confidential client software practice — real platforms, under NDA, that stay off this page. What follows instead are five <b>original demos, built specifically for this pitch</b>, showing the same categories of work at the same level of polish: a booking-and-dispatch platform, an institutional-finance marketing site with a working calculator, an enterprise service catalog with a live configurator and cart, an on-demand services marketplace, and a live-entertainment app. Play with all five.</p>
     <div class="cover-cta">
       <a class="btn btn-primary" href="#transit">Try the transit demo</a>
       <a class="btn btn-ghost" href="#capital">Try the capital demo</a>
       <a class="btn btn-ghost" href="#enterprise">Try the enterprise demo</a>
+      <a class="btn btn-ghost" href="#marketplace">Try the marketplace demo</a>
+      <a class="btn btn-ghost" href="#live">Try the live demo</a>
     </div>
-    <p class="cover-note">None of the three below are real businesses or real client deliverables — no names, pricing, or content here belong to an actual client. They exist to show what the studio can build in these categories; more will be added here as new work ships.</p>
+    <p class="cover-note">None of the five below are real businesses or real client deliverables — no names, pricing, or content here belong to an actual client. They exist to show what the studio can build in these categories; more will be added here as new work ships.</p>
   </div>
 </section>
 
@@ -262,8 +265,8 @@
 <section id="transit">
   <div class="wrap">
     <div class="kicker"><span class="no">01</span><span class="eyebrow">Booking &amp; dispatch</span><hr class="rule"></div>
-    <h2>A ride-booking flow, quoted live.</h2>
-    <p class="lead sec-intro">Pick a service, set your options, and watch the price build in real time — the same kind of multi-service booking and pricing engine behind a transportation dispatch platform.</p>
+    <h2>A ride, from quote to drop-off.</h2>
+    <p class="lead sec-intro">Pick a service, set your options, and watch the price build in real time. Then confirm it and follow the same trip from three seats — the rider, the driver, and the office — the way a full transportation platform keeps everyone on one page.</p>
 
     <div class="demo" style="--dbg:#0c1a1c; --dpanel:#122629; --dline:#1f3a3e; --dtext:#eaf6f7; --dmuted:#8fb0b3; --daccent:#3fc7cf; --daccent2:#7fe3e8; --ddisp:'Sora',sans-serif; --dfont:'Public Sans',sans-serif">
       <div class="dhead">
@@ -289,6 +292,19 @@
             <option>Scheduled — this week</option>
           </select>
         </div>
+        <div class="field"><label for="wt-way">Trip type</label>
+          <select id="wt-way">
+            <option value="1" selected>One way</option>
+            <option value="2">Round trip</option>
+          </select>
+        </div>
+        <div class="field"><label for="wt-repeat">Repeat</label>
+          <select id="wt-repeat">
+            <option value="1" selected>Just this once</option>
+            <option value="1w">Every week, one day</option>
+            <option value="3w">Every week, three days</option>
+          </select>
+        </div>
       </div>
 
       <div class="opt-row" id="wt-opts">
@@ -298,10 +314,11 @@
       </div>
 
       <div class="quote-box">
-        <div class="quote-row"><span>Base fare (<span id="wt-svc-label">Standard</span>)</span><b id="wt-base">$10.00</b></div>
-        <div class="quote-row"><span>Distance (<span id="wt-dist-label">12</span> mi @ $2.00/mi)</span><b id="wt-dist-cost">$24.00</b></div>
+        <div class="quote-row"><span>Base fare (<span id="wt-svc-label">Standard</span>)</span><b id="wt-base">$9.00</b></div>
+        <div class="quote-row"><span>Distance (<span id="wt-dist-label">12</span> mi @ $1.75/mi)</span><b id="wt-dist-cost">$21.00</b></div>
         <div class="quote-row" id="wt-addons-row" hidden><span>Selected add-ons</span><b id="wt-addons-cost">$0.00</b></div>
-        <div class="quote-tot"><span>Total</span><span id="wt-total">$34.00</span></div>
+        <div class="quote-tot"><span>Total per trip</span><span id="wt-total">$30.00</span></div>
+        <div class="quote-row" id="wt-week-row" hidden><span id="wt-week-label"></span><b id="wt-week"></b></div>
       </div>
 
       <div class="demo-actions">
@@ -312,9 +329,15 @@
       <div class="confirm-card" id="wt-confirmed" hidden>
         <div class="cn">Driver matched — 6 minutes away</div>
         <p id="wt-confirm-text">A Waypoint driver in a Silver Sedan is on the way. Fare locked at the price shown above.</p>
+        <div aria-live="polite">
+          <div class="quote-row"><span>Rider sees</span><b id="wt-v-rider"></b></div>
+          <div class="quote-row"><span>Driver sees</span><b id="wt-v-driver"></b></div>
+          <div class="quote-row"><span>Office sees</span><b id="wt-v-office"></b></div>
+        </div>
+        <div class="demo-actions"><button class="dbtn" id="wt-next" type="button">Move the trip forward</button></div>
       </div>
 
-      <p class="noteline">Same underlying model as a real dispatch platform: service-type base rates, distance-based pricing, stackable add-on fees, and an itemized quote the rider sees before confirming — nothing hidden until checkout.</p>
+      <p class="noteline">Same underlying model as a real dispatch platform: service-type base rates, distance-based pricing, stackable add-on fees, round trips and standing weekly rides, an itemized quote before confirming, and one shared trip status for the rider, the driver, and the office.</p>
     </div>
   </div>
 </section>
@@ -406,6 +429,110 @@
   </div>
 </section>
 
+<!-- MARKETPLACE DEMO -->
+<section id="marketplace" class="band" style="background:var(--ink-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="kicker"><span class="no">04</span><span class="eyebrow">On-demand services</span><hr class="rule"></div>
+    <h2>A marketplace where the pro comes to you.</h2>
+    <p class="lead sec-intro">Choose what you need, compare who can come, and send the request. Then answer it as the pro — the same two-sided flow behind a marketplace for mobile barbers, detailers, chefs, and braiders.</p>
+
+    <div class="demo" style="--dbg:#0d1420; --dpanel:#141e2f; --dline:#24344d; --dtext:#edf2fa; --dmuted:#93a5c0; --daccent:#f2a541; --daccent2:#ffc97d; --ddisp:'Sora',sans-serif; --dfont:'Public Sans',sans-serif">
+      <div class="dhead">
+        <div><div class="dtitle">Fieldstone Pros — Book a Pro</div><div class="dsub">Fictional demo · illustrates a two-sided mobile-services marketplace</div></div>
+        <span class="dtag">Demo · Not a real service</span>
+      </div>
+
+      <div style="display:block; font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--dmuted); margin:18px 0 9px; margin-top:0" id="fp-svc-lab">What do you need?</div>
+      <div class="svc-row" id="fp-services" role="group" aria-labelledby="fp-svc-lab"></div>
+
+      <div class="field-row">
+        <div class="field"><label for="fp-sort">Show first</label>
+          <select id="fp-sort">
+            <option value="mins" selected>Soonest</option>
+            <option value="price">Lowest price</option>
+            <option value="rating">Highest rated</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:block; font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--dmuted); margin:18px 0 9px" id="fp-pro-lab">Pros near you</div>
+      <div class="cat-grid" id="fp-pros" role="group" aria-labelledby="fp-pro-lab"></div>
+
+      <div class="quote-box">
+        <div class="quote-row"><span id="fp-line">Service</span><b id="fp-price"></b></div>
+        <div class="quote-row"><span>Travel to you</span><b id="fp-travel"></b></div>
+        <div class="quote-tot"><span>Full price</span><span id="fp-total"></span></div>
+      </div>
+
+      <div class="demo-actions">
+        <button class="dbtn" id="fp-request" type="button">Send request</button>
+      </div>
+
+      <div class="confirm-card" id="fp-job" hidden>
+        <div aria-live="polite">
+          <div class="cn" id="fp-stage"></div>
+          <div class="quote-row"><span>Customer sees</span><b id="fp-cust"></b></div>
+          <div class="quote-row"><span>Pro sees</span><b id="fp-pro"></b></div>
+          <div class="quote-row"><span>Payment</span><b id="fp-pay"></b></div>
+        </div>
+        <div class="demo-actions">
+          <button class="dbtn" id="fp-next" type="button">Accept as the pro</button>
+          <button class="dbtn ghost" id="fp-pass" type="button">Pass as the pro</button>
+        </div>
+      </div>
+
+      <p class="noteline">Same underlying model as a real services marketplace: the full price before booking, sorting by time, price, or rating, a request the pro can accept or pass, and a card that is held at booking and charged only when the job is done.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE DEMO -->
+<section id="live">
+  <div class="wrap">
+    <div class="kicker"><span class="no">05</span><span class="eyebrow">Live entertainment</span><hr class="rule"></div>
+    <h2>A live battle the crowd decides.</h2>
+    <p class="lead sec-intro">Two hosts, one clock, and a room full of fans. Back a side with gifts and try to swing the score before time runs out — the same real-time loop behind a live-video and nightlife app, announced for every fan, including the ones listening.</p>
+
+    <div class="demo" style="--dbg:#150f1f; --dpanel:#1f1730; --dline:#37294f; --dtext:#f4effb; --dmuted:#a99bc2; --daccent:#c58bff; --daccent2:#e0c2ff; --ddisp:'Sora',sans-serif; --dfont:'Public Sans',sans-serif">
+      <div class="dhead">
+        <div><div class="dtitle">Lanternlight Live — Host Battle</div><div class="dsub">Fictional demo · illustrates a live-video app with real-time scoring</div></div>
+        <span class="dtag">Demo · Not a real app</span>
+      </div>
+
+      <div class="quote-box" style="margin-top:6px">
+        <div class="quote-row"><span>Host Ember</span><b id="ll-a">0</b></div>
+        <div class="quote-row"><span>Host Indigo</span><b id="ll-b">0</b></div>
+        <div aria-hidden="true" style="height:10px; border-radius:99px; overflow:hidden; background:#5b8cff; margin:10px 0 4px"><div id="ll-bar" style="height:100%; width:50%; background:var(--daccent); transition:width .25s"></div></div>
+        <div class="quote-tot"><span>Time left</span><span id="ll-time">45 s</span></div>
+      </div>
+
+      <div class="field-row">
+        <div class="field"><label for="ll-side">Back a side</label>
+          <select id="ll-side">
+            <option value="0" selected>Host Ember</option>
+            <option value="1">Host Indigo</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:block; font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--dmuted); margin:18px 0 9px" id="ll-gift-lab">Send a gift — <span id="ll-coins">200</span> demo coins left</div>
+      <div class="svc-row" id="ll-gifts" role="group" aria-labelledby="ll-gift-lab"></div>
+
+      <div class="demo-actions">
+        <button class="dbtn" id="ll-start" type="button">Start the battle</button>
+        <button class="dbtn ghost" id="ll-pause" type="button" disabled>Pause</button>
+      </div>
+
+      <div class="confirm-card">
+        <div class="cn">Room announcer</div>
+        <p id="ll-say" role="status">Press Start the battle when you're ready.</p>
+      </div>
+
+      <p class="noteline">Same underlying model as a real live app: two scores moving in real time, gifts spent from a wallet, a final-seconds surge, and lead changes called out in words, so a screen reader user follows the battle along with everyone else. Demo coins have no value, and nothing here is for sale.</p>
+    </div>
+  </div>
+</section>
+
 <!-- CLOSE -->
 <section class="invite band" style="background:var(--ink-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line)">
   <div class="wrap">
@@ -413,7 +540,7 @@
       <div>
         <span class="eyebrow">More coming as it ships</span>
         <h2 style="margin-top:14px">This page <em>grows with the company.</em></h2>
-        <p class="lead">These three demos exist to prove range today. As new products ship and new client work closes, this page gets new pages and new interactive demos alongside them — the same way the accessibility line already has one per product.</p>
+        <p class="lead">These five demos exist to prove range today. As new products ship and new client work closes, this page gets new pages and new interactive demos alongside them — the same way the accessibility line already has one per product.</p>
       </div>
       <div class="contact-card">
         <span class="eyebrow">Get in touch</span>
@@ -457,26 +584,41 @@
 /* ===== Transit demo ===== */
 (function(){
   var SERVICES = [
-    ["standard","Standard",10],
-    ["medical","Medical",14],
-    ["delivery","Delivery",9],
-    ["airport","Airport",22]
+    ["standard","Standard",9],
+    ["medical","Medical",13],
+    ["delivery","Delivery",8],
+    ["airport","Airport",24]
   ];
   var svc = "standard";
-  var rate = 2.0;
+  var rate = 1.75;
   var opts = {wait:false, stop:false, assist:false};
   var svcWrap = document.getElementById("wt-services");
   SERVICES.forEach(function(s, i){
     var b = document.createElement("button");
     b.type = "button"; b.className = "svc-btn"+(i===0?" on":""); b.textContent = s[1];
-    b.dataset.svc = s[0];
+    b.dataset.svc = s[0]; b.setAttribute("aria-pressed", String(i===0));
     b.addEventListener("click", function(){
-      Array.prototype.forEach.call(svcWrap.children, function(el){ el.classList.remove("on"); });
-      b.classList.add("on"); svc = s[0]; render();
+      Array.prototype.forEach.call(svcWrap.children, function(el){ el.classList.remove("on"); el.setAttribute("aria-pressed","false"); });
+      b.classList.add("on"); b.setAttribute("aria-pressed","true"); svc = s[0]; render();
     });
     svcWrap.appendChild(b);
   });
   var distSel = document.getElementById("wt-dist");
+  var waySel = document.getElementById("wt-way"), repSel = document.getElementById("wt-repeat");
+  waySel.addEventListener("change", render);
+  repSel.addEventListener("change", render);
+  var STAGES = [
+    ["Your driver accepted the trip","Accepted — head to the pickup","Assigned, on schedule"],
+    ["Your driver is on the way","Driving to the pickup","En route to pickup"],
+    ["Your driver is outside","Arrived — greet the rider by name","Arrived at pickup"],
+    ["You're on your way","Rider on board","Rider on board"],
+    ["You've arrived. Rate your trip","Trip complete — pay added","Completed, receipt sent"]
+  ], stage = 0;
+  function showStage(){
+    ["rider","driver","office"].forEach(function(k, i){ document.getElementById("wt-v-"+k).textContent = STAGES[stage][i]; });
+    document.getElementById("wt-next").textContent = stage === STAGES.length - 1 ? "Replay the trip" : "Move the trip forward";
+  }
+  document.getElementById("wt-next").addEventListener("click", function(){ stage = (stage + 1) % STAGES.length; showStage(); });
   var optChecks = document.querySelectorAll("#wt-opts input[type=checkbox]");
   optChecks.forEach(function(c){
     c.addEventListener("change", function(){
@@ -487,12 +629,12 @@
   });
   distSel.addEventListener("change", render);
 
-  function baseFor(id){ var f = SERVICES.filter(function(s){return s[0]===id;})[0]; return f ? f[2] : 10; }
+  function baseFor(id){ var f = SERVICES.filter(function(s){return s[0]===id;})[0]; return f ? f[2] : 9; }
   function labelFor(id){ var f = SERVICES.filter(function(s){return s[0]===id;})[0]; return f ? f[1] : "Standard"; }
 
   function render(){
     var base = baseFor(svc);
-    var dist = parseFloat(distSel.value);
+    var dist = parseFloat(distSel.value) * parseInt(waySel.value, 10);
     var distCost = dist * rate;
     var addonCost = 0;
     optChecks.forEach(function(c){ if(c.checked && c.dataset.fee) addonCost += parseFloat(c.dataset.fee); });
@@ -505,6 +647,12 @@
     if(addonCost > 0){ addonsRow.hidden = false; document.getElementById("wt-addons-cost").textContent = "$"+addonCost.toFixed(2); }
     else { addonsRow.hidden = true; }
     document.getElementById("wt-total").textContent = "$"+total.toFixed(2);
+    var per = {"1w":1, "3w":3}[repSel.value], weekRow = document.getElementById("wt-week-row");
+    weekRow.hidden = !per;
+    if(per){
+      document.getElementById("wt-week-label").textContent = "Standing ride, "+per+(per === 1 ? " trip" : " trips")+" a week";
+      document.getElementById("wt-week").textContent = "$"+(total*per).toFixed(2)+" a week";
+    }
     document.getElementById("wt-confirmed").hidden = true;
   }
   document.getElementById("wt-confirm").addEventListener("click", function(){
@@ -513,11 +661,12 @@
     var car = cars[Math.floor(Math.random()*cars.length)];
     document.querySelector("#wt-confirmed .cn").textContent = "Driver matched — "+mins+" minutes away";
     document.getElementById("wt-confirm-text").textContent = "A Waypoint driver in a "+car+" is on the way. Fare locked at "+document.getElementById("wt-total").textContent+".";
+    stage = 0; showStage();
     document.getElementById("wt-confirmed").hidden = false;
   });
   document.getElementById("wt-reset").addEventListener("click", function(){
-    Array.prototype.forEach.call(svcWrap.children, function(el,i){ el.classList.toggle("on", i===0); });
-    svc = "standard"; distSel.value = "12";
+    Array.prototype.forEach.call(svcWrap.children, function(el,i){ el.classList.toggle("on", i===0); el.setAttribute("aria-pressed", String(i===0)); });
+    svc = "standard"; distSel.value = "12"; waySel.value = "1"; repSel.value = "1";
     optChecks.forEach(function(c){ c.checked=false; c.closest(".opt-chip").classList.remove("on"); opts[c.dataset.opt]=false; });
     render();
   });
@@ -631,6 +780,130 @@
     document.getElementById("nb-confirmed").hidden = false;
   });
   renderCart();
+})();
+
+/* ===== Marketplace demo ===== */
+(function(){
+  function $(id){ return document.getElementById(id); }
+  var SERVICES = [["Barber",38],["Auto detail",85],["Private chef",120],["Braiding",95]];
+  var PROS = [
+    {name:"Marcus T.", mins:25, rating:4.8, mult:1.0, travel:6},
+    {name:"Dana R.", mins:40, rating:5.0, mult:1.15, travel:4},
+    {name:"Luis P.", mins:70, rating:4.7, mult:0.85, travel:8}
+  ];
+  var JOB = [
+    ["Request sent","Waiting for your pro to answer","New request, with the pay and the address area","Card held, not charged"],
+    ["Request accepted","Your pro is getting ready","Booked — start when you leave","Card held, not charged"],
+    ["On the way","Your pro is on the way","Directions to the customer","Card held, not charged"],
+    ["Job started","Your pro is here and working","Job in progress","Card held, not charged"],
+    ["Job done","All done. Rate and tip your pro","Paid for this job","Card charged the full price shown"]
+  ];
+  var NEXT = ["Accept as the pro","Pro heads out","Pro arrives and starts","Finish the job","Start over"];
+  var svc = 0, pro = PROS[0], step = 0;
+  function price(p){ return Math.round(SERVICES[svc][1] * p.mult); }
+  function pressed(wrap, el){
+    Array.prototype.forEach.call(wrap.children, function(c){ var on = c === el; c.classList.toggle("on", on); c.setAttribute("aria-pressed", String(on)); });
+  }
+  function quote(){
+    $("fp-line").textContent = SERVICES[svc][0]+" with "+pro.name;
+    $("fp-price").textContent = "$"+price(pro)+".00";
+    $("fp-travel").textContent = "$"+pro.travel+".00";
+    $("fp-total").textContent = "$"+(price(pro)+pro.travel)+".00";
+    $("fp-job").hidden = true;
+  }
+  function list(){
+    var key = $("fp-sort").value, wrap = $("fp-pros");
+    var sorted = PROS.slice().sort(function(a, b){
+      return key === "rating" ? b.rating - a.rating : key === "price" ? (price(a)+a.travel) - (price(b)+b.travel) : a.mins - b.mins;
+    });
+    pro = sorted[0]; wrap.innerHTML = "";
+    sorted.forEach(function(p, i){
+      var b = document.createElement("button"); b.type = "button"; b.className = "svc-btn"+(i === 0 ? " on" : "");
+      b.setAttribute("aria-pressed", String(i === 0));
+      b.textContent = p.name+", "+p.rating.toFixed(1)+" stars, here in "+p.mins+" minutes, $"+(price(p)+p.travel);
+      b.addEventListener("click", function(){ pro = p; pressed(wrap, b); quote(); });
+      wrap.appendChild(b);
+    });
+    quote();
+  }
+  SERVICES.forEach(function(s, i){
+    var b = document.createElement("button"); b.type = "button"; b.className = "svc-btn"+(i === 0 ? " on" : ""); b.textContent = s[0];
+    b.setAttribute("aria-pressed", String(i === 0));
+    b.addEventListener("click", function(){ svc = i; pressed($("fp-services"), b); list(); });
+    $("fp-services").appendChild(b);
+  });
+  function show(){
+    $("fp-stage").textContent = JOB[step][0]; $("fp-cust").textContent = JOB[step][1];
+    $("fp-pro").textContent = JOB[step][2]; $("fp-pay").textContent = JOB[step][3];
+    $("fp-next").hidden = false; $("fp-next").textContent = NEXT[step]; $("fp-pass").hidden = step !== 0;
+  }
+  $("fp-sort").addEventListener("change", list);
+  $("fp-request").addEventListener("click", function(){ step = 0; $("fp-job").hidden = false; show(); });
+  $("fp-next").addEventListener("click", function(){
+    if(step === JOB.length - 1){ $("fp-job").hidden = true; $("fp-request").focus(); return; }
+    step++; show();
+  });
+  $("fp-pass").addEventListener("click", function(){
+    $("fp-stage").textContent = "The pro passed"; $("fp-cust").textContent = "Pick another pro above";
+    $("fp-pro").textContent = "Request cleared"; $("fp-pay").textContent = "Hold released, nothing charged";
+    $("fp-request").focus(); $("fp-next").hidden = true; $("fp-pass").hidden = true;
+  });
+  list();
+})();
+
+/* ===== Live demo ===== */
+(function(){
+  function $(id){ return document.getElementById(id); }
+  var NAMES = ["Host Ember","Host Indigo"], GIFTS = [["Rose",1],["Star",10],["Comet",25],["Crown",50]];
+  var score = [0,0], mine = [0,0], coins = 200, left = 45, timer = null, lead = -1, live = false, buttons = [];
+  function say(t){ $("ll-say").textContent = t; }
+  function draw(){
+    $("ll-a").textContent = score[0]; $("ll-b").textContent = score[1];
+    var t = score[0] + score[1]; $("ll-bar").style.width = (t ? score[0] / t * 100 : 50)+"%";
+    $("ll-time").textContent = left+" s"; $("ll-coins").textContent = coins;
+    buttons.forEach(function(b, i){ b.disabled = !timer || coins < GIFTS[i][1]; });
+    $("ll-pause").disabled = !live; $("ll-pause").textContent = live && !timer ? "Resume" : "Pause";
+  }
+  function checkLead(){
+    var now = score[0] === score[1] ? -1 : (score[0] > score[1] ? 0 : 1);
+    if(now !== -1 && now !== lead){ lead = now; say(NAMES[now]+" takes the lead, "+score[now]+" to "+score[1-now]+"."); }
+  }
+  function stop(){ clearInterval(timer); timer = null; }
+  function end(){
+    stop(); live = false;
+    var w = score[0] === score[1] ? -1 : (score[0] > score[1] ? 0 : 1);
+    var gave = mine[0] + mine[1];
+    say((w === -1 ? "Time. It's a tie at "+score[0]+"." : "Time. "+NAMES[w]+" wins, "+score[w]+" to "+score[1-w]+".")+(gave ? " You added "+gave+" points." : "")+" Press Rematch to go again.");
+    $("ll-start").textContent = "Rematch"; $("ll-start").disabled = false; draw();
+  }
+  function tick(){
+    left--;
+    var boost = left < 10 ? 2 : 1;
+    score[0] += Math.floor(Math.random()*4) * boost; score[1] += Math.floor(Math.random()*4) * boost;
+    if(left === 10) say("Ten seconds left. Crowd points count double. "+NAMES[0]+" "+score[0]+", "+NAMES[1]+" "+score[1]+".");
+    else if(left > 0 && left % 5 === 0) checkLead();
+    if(left <= 0) end(); else draw();
+  }
+  GIFTS.forEach(function(g){
+    var b = document.createElement("button"); b.type = "button"; b.className = "svc-btn"; b.textContent = g[0]+", "+g[1]+(g[1] === 1 ? " coin" : " coins"); b.disabled = true;
+    b.addEventListener("click", function(){
+      var s = parseInt($("ll-side").value, 10);
+      coins -= g[1]; score[s] += g[1]; mine[s] += g[1];
+      say(g[0]+" for "+NAMES[s]+". "+NAMES[0]+" "+score[0]+", "+NAMES[1]+" "+score[1]+".");
+      lead = score[0] === score[1] ? -1 : (score[0] > score[1] ? 0 : 1); draw();
+    });
+    buttons.push(b); $("ll-gifts").appendChild(b);
+  });
+  $("ll-start").addEventListener("click", function(){
+    stop(); score = [0,0]; mine = [0,0]; coins = 200; left = 45; lead = -1; live = true;
+    timer = setInterval(tick, 1000); $("ll-start").textContent = "Restart";
+    say("The battle is on. "+NAMES[0]+" against "+NAMES[1]+", 45 seconds."); draw();
+  });
+  $("ll-pause").addEventListener("click", function(){
+    if(timer){ stop(); say("Paused with "+left+" seconds left."); } else { timer = setInterval(tick, 1000); say("Back on. "+left+" seconds left."); }
+    draw();
+  });
+  draw();
 })();
 
 })();
